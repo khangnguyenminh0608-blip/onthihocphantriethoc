@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triết học Mác – Lênin | Hệ thống Ôn tập & Thi Random (300 Câu)</title>
+  <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    /* Custom Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    /* Option Card Interactive States */
+    .opt-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .opt-card:not(.disabled):hover {
+      transform: translateY(-1px);
+    }
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        </div>
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">Xác nhận</h3>
+      </div>
+      <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed"></p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Hủy bỏ</button>
+        <button id="modal-confirm" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-500/25 transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-400 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Triết học Mác – Lênin</h1>
+            <p class="text-xs text-indigo-200/85 font-medium">Ngân hàng 300 câu • Thi Random • Ôn tập thông minh</p>
+          </div>
+        </div>
+
+        <!-- Gamification Stats & Dark Mode -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Streak Badge -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-bold" title="Chuỗi trả lời đúng liên tiếp">
+            <span>🔥</span>
+            <span id="header-streak">0</span>
+          </div>
+          <!-- Accuracy / Progress Mini -->
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold">
+            <span class="text-indigo-200">Tiến độ:</span>
+            <span id="header-progress-text" class="text-emerald-300 font-bold">0/300</span>
+          </div>
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()" id="theme-toggle" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition" title="Chuyển chế độ Sáng / Tối">
+            <svg id="icon-sun" class="w-5 h-5 hidden text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="icon-moon" class="w-5 h-5 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 mt-3.5 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="switchTab('exam')" data-tab="exam" class="nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-950 shadow-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Thi Random</span>
+        </button>
+        <button onclick="switchTab('review')" data-tab="review" class="nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/10 text-indigo-100 hover:bg-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span>Ôn 300 câu</span>
+        </button>
+        <button onclick="switchTab('wrong')" data-tab="wrong" class="nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/10 text-indigo-100 hover:bg-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Ôn câu sai</span>
+          <span id="wrong-badge" class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-rose-500 text-white min-w-[20px] text-center">0</span>
+        </button>
+        <button onclick="switchTab('explain')" data-tab="explain" class="nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/10 text-indigo-100 hover:bg-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span>Tra cứu</span>
+        </button>
+        <button onclick="switchTab('theory')" data-tab="theory" class="nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/10 text-indigo-100 hover:bg-white/20">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>Lý thuyết</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1">
+
+    <!-- ==================== TAB 1: THI RANDOM ==================== -->
+    <section id="tab-exam" class="tab-section animate-fade-up">
+      <!-- Intro & Pool Stats Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold mb-2">
+              <span>🎯</span> CHẾ ĐỘ THI THỬ CHUẨN
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Thi Random Không Trùng Lặp (50 câu / 60 phút)</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ưu tiên rút câu chưa từng xuất hiện. Câu làm sai hoặc bỏ trống sẽ tự động lưu vào kho <strong>Ôn câu sai</strong>.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="startNewExam()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Tạo đề mới (50 câu)
+            </button>
+            <button onclick="confirmResetPool()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition">
+              Reset kho chưa thi
+            </button>
+          </div>
+        </div>
+        <!-- Pool Stats Grid -->
+        <div id="exam-pool-stats" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Sticky Exam HUD -->
+      <div id="exam-hud" class="hidden sticky top-[118px] sm:top-[122px] z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl p-4 border border-indigo-200 dark:border-indigo-900/60 shadow-lg mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Thời gian</span>
+              <span id="exam-timer" class="text-xl sm:text-2xl font-extrabold tabular-nums text-indigo-600 dark:text-indigo-400">60:00</span>
+            </div>
+            <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <div class="min-w-[130px]">
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-500 dark:text-slate-400">Tiến độ</span>
+                <span id="exam-progress-label" class="text-indigo-600 dark:text-indigo-400">0/50</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="exam-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <button id="btn-submit-exam" onclick="confirmSubmitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-500/25 transition">
+            Nộp bài & Chấm điểm
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Result Card -->
+      <div id="exam-result-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-md mb-6 animate-pop"></div>
+
+      <!-- Exam Layout: Questions + Sidebar Nav -->
+      <div id="exam-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="exam-questions" class="lg:col-span-8 xl:col-span-9 space-y-4"></div>
+        <!-- Question Navigator -->
+        <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[210px] bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+            <span>Bảng câu hỏi (50)</span>
+            <span class="text-xs font-normal text-slate-500">Bấm để nhảy tới</span>
+          </h3>
+          <div id="exam-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5"></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-500"></span> Đã chọn</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Đúng</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span> Sai</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ÔN TẤT CẢ 300 CÂU ==================== -->
+    <section id="tab-review" class="tab-section hidden animate-fade-up">
+      <!-- Progress & Controls -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm mb-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Luyện tập 300 câu hỏi (Làm rồi mới hiện đáp án)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn đáp án để kiểm tra ngay. Câu sai sẽ tự động thêm vào mục <strong>Ôn câu sai</strong>.</p>
+          </div>
+          <button onclick="confirmResetReview()" class="self-start md:self-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700 transition">
+            Làm mới tiến độ 300 câu
+          </button>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5 mb-4 border border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold mb-2">
+            <span class="text-slate-700 dark:text-slate-200">Tiến độ chinh phục 300 câu</span>
+            <div class="flex items-center gap-3">
+              <span id="review-stat-correct" class="text-emerald-600 dark:text-emerald-400">Đúng: 0</span>
+              <span id="review-stat-wrong" class="text-rose-600 dark:text-rose-400">Sai: 0</span>
+              <span id="review-stat-pct" class="text-indigo-600 dark:text-indigo-400">0%</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="review-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <select id="review-topic" onchange="renderReview(1)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="">Tất cả 10 chủ đề</option>
+          </select>
+          <select id="review-level" onchange="renderReview(1)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="">Tất cả mức độ</option>
+            <option value="Thông hiểu">Thông hiểu</option>
+            <option value="Vận dụng thấp">Vận dụng thấp</option>
+            <option value="Vận dụng cao">Vận dụng cao</option>
+          </select>
+          <select id="review-status" onchange="renderReview(1)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="">Tất cả trạng thái</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="correct">Đã làm đúng</option>
+            <option value="wrong">Đã làm sai</option>
+          </select>
+          <input type="text" id="review-search" oninput="renderReview(1)" placeholder="Tìm từ khóa hoặc số câu..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+        <div id="review-count" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-3"></div>
+      </div>
+
+      <!-- Question List -->
+      <div id="review-list" class="space-y-4"></div>
+
+      <!-- Pagination -->
+      <div id="review-pagination" class="flex flex-wrap items-center justify-center gap-1.5 mt-6"></div>
+    </section>
+
+    <!-- ==================== TAB 3: ÔN TẬP CÂU SAI ==================== -->
+    <section id="tab-wrong" class="tab-section hidden animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm mb-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold mb-2">
+              <span>⚡</span> KHẮC PHỤC LỖ HỔNG KIẾN THỨC
+            </div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Kho Ôn Tập Câu Sai</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tự động tổng hợp các câu bạn làm sai từ cả <strong>Thi Random</strong> và <strong>Ôn 300 câu</strong>.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Auto-remove toggle -->
+            <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer select-none">
+              <input type="checkbox" id="wrong-auto-remove" onchange="toggleAutoRemoveWrong()" class="w-4 h-4 accent-indigo-600 rounded">
+              <span>Tự xóa khi làm đúng</span>
+            </label>
+            <button onclick="shuffleWrongList()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              Xáo trộn & Làm lại
+            </button>
+            <button onclick="confirmClearWrong()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-semibold border border-rose-200 dark:border-rose-800/60 transition">
+              Xóa tất cả
+            </button>
+          </div>
+        </div>
+
+        <!-- Wrong Stats by Topic -->
+        <div id="wrong-topic-stats" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 hidden">
+          <div class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">Thống kê câu sai theo chủ đề (Bấm để lọc):</div>
+          <div id="wrong-topic-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Wrong Questions Container -->
+      <div id="wrong-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: TRA CỨU & GIẢI THÍCH ==================== -->
+    <section id="tab-explain" class="tab-section hidden animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm mb-5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">Tra cứu nhanh & Giải thích chi tiết</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">Xem ngay đáp án đúng và căn cứ lý luận theo số câu (1–300), chủ đề hoặc từ khóa.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="explain-search" oninput="renderExplanations()" placeholder="Nhập số câu (1-300) hoặc từ khóa..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+          <select id="explain-topic" onchange="renderExplanations()" class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="">Tất cả 10 chủ đề</option>
+          </select>
+        </div>
+      </div>
+      <div id="explain-list" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: ÔN TẬP LÝ THUYẾT ==================== -->
+    <section id="tab-theory" class="tab-section hidden animate-fade-up">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm mb-5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">Hệ thống Ôn tập Lý thuyết Cốt lõi</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">Tổng hợp 100 khái niệm trọng tâm, bẫy tư duy cần tránh và danh sách câu hỏi liên quan từ 10 chủ đề.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input type="text" id="theory-search" oninput="renderTheory()" placeholder="Tìm khái niệm, nội dung..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+          <select id="theory-topic" onchange="renderTheory()" class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none">
+            <option value="">Tất cả 10 chủ đề</option>
+          </select>
+        </div>
+      </div>
+      <div id="theory-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="py-6 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200 dark:border-slate-800 mt-10">
+    Hệ thống Ôn tập & Thi Trắc nghiệm Triết học Mác – Lênin (300 Câu) • Dữ liệu tiến độ được lưu tự động trên trình duyệt của bạn.
+  </footer>
+
+<script>
+/* ============================================================================
+ * 1. DỮ LIỆU CỐT LÕI 10 CHỦ ĐỀ x 10 KHÁI NIỆM = 100 KHÁI NIỆM -> 300 CÂU HỎI
+ * ============================================================================ */
+const RAW_CONCEPTS = [
+  // Chủ đề 1: Khái luận về triết học và triết học Mác – Lênin (1 - 30)
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "triết học", core: "Triết học là hệ thống tri thức lý luận chung nhất của con người về thế giới và vị trí, vai trò của con người trong thế giới ấy", pit: "không đồng nhất với tri thức chuyên ngành về một lĩnh vực riêng lẻ", lv: [0,1,2] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "vấn đề cơ bản của triết học", core: "Vấn đề cơ bản của triết học là quan hệ giữa vật chất và ý thức, đồng thời là khả năng con người nhận thức thế giới", pit: "không chỉ là câu hỏi về đạo đức hay phương pháp sống", lv: [0,1,0] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "chủ nghĩa duy vật", core: "Chủ nghĩa duy vật khẳng định vật chất có trước, ý thức có sau và vật chất quyết định ý thức", pit: "không xem ý thức là thực thể sinh ra thế giới vật chất", lv: [2,2,0] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "chủ nghĩa duy tâm", core: "Chủ nghĩa duy tâm cho rằng ý thức, tinh thần hoặc một thực thể tinh thần giữ vai trò quyết định đối với thế giới", pit: "không đồng nhất với việc coi trọng đời sống tinh thần theo nghĩa thông thường", lv: [0,0,1] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "phép biện chứng", core: "Phép biện chứng xem xét sự vật trong mối liên hệ, vận động và phát triển", pit: "không xem sự vật cô lập, bất biến", lv: [0,2,0] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "phương pháp siêu hình", core: "Phương pháp siêu hình có xu hướng xem xét sự vật trong trạng thái cô lập, tĩnh tại và ít thấy sự chuyển hóa", pit: "không phải mọi phân tích tách riêng một yếu tố đều là sai; sai lầm nằm ở tuyệt đối hóa sự cô lập, bất biến", lv: [1,2,0] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "triết học Mác – Lênin", core: "Triết học Mác – Lênin là thế giới quan và phương pháp luận khoa học, cách mạng của giai cấp công nhân và nhân dân lao động", pit: "không phải một học thuyết khép kín, bất biến tách rời thực tiễn", lv: [1,2,1] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "thế giới quan", core: "Thế giới quan là hệ thống quan điểm, quan niệm của con người về thế giới và vị trí của con người trong thế giới", pit: "không chỉ là cảm nhận rời rạc nhất thời của cá nhân", lv: [1,1,1] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "chức năng thế giới quan", core: "Chức năng thế giới quan giúp định hướng cách nhìn nhận, đánh giá và hành động của con người", pit: "không trực tiếp thay thế mọi tri thức khoa học chuyên ngành", lv: [1,2,0] },
+  { t: "Khái luận về triết học và triết học Mác – Lênin", c: "chức năng phương pháp luận", core: "Chức năng phương pháp luận cung cấp những nguyên tắc định hướng cho hoạt động nhận thức và thực tiễn", pit: "không phải một công thức máy móc áp dụng giống nhau trong mọi hoàn cảnh", lv: [1,0,0] },
+
+  // Chủ đề 2: Vật chất và ý thức (31 - 60)
+  { t: "Vật chất và ý thức", c: "vật chất", core: "Vật chất là phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác chép lại, phản ánh và tồn tại không lệ thuộc vào cảm giác", pit: "không đồng nhất vật chất với một dạng vật thể cụ thể hoặc với nguyên tử", lv: [0,1,2] },
+  { t: "Vật chất và ý thức", c: "ý thức", core: "Ý thức là sự phản ánh năng động, sáng tạo thế giới khách quan vào bộ óc người, là hình ảnh chủ quan của thế giới khách quan", pit: "không phải bản sao thụ động, nguyên xi của hiện thực", lv: [1,0,0] },
+  { t: "Vật chất và ý thức", c: "nguồn gốc tự nhiên của ý thức", core: "Bộ óc người và thế giới khách quan tác động lên bộ óc là những tiền đề tự nhiên của ý thức", pit: "không thể quy ý thức chỉ về hoạt động sinh học của não mà bỏ qua hiện thực khách quan", lv: [0,1,1] },
+  { t: "Vật chất và ý thức", c: "nguồn gốc xã hội của ý thức", core: "Lao động và ngôn ngữ là những nhân tố xã hội trực tiếp, quan trọng trong sự hình thành và phát triển ý thức", pit: "không thể xem ý thức hình thành chỉ nhờ tiến hóa sinh học thuần túy", lv: [2,2,1] },
+  { t: "Vật chất và ý thức", c: "bản chất ý thức", core: "Ý thức mang bản chất xã hội, được hình thành và phát triển trong hoạt động thực tiễn và giao tiếp xã hội", pit: "không phải hiện tượng thuần túy cá nhân, tách khỏi lịch sử và xã hội", lv: [2,0,1] },
+  { t: "Vật chất và ý thức", c: "tính năng động sáng tạo của ý thức", core: "Ý thức có khả năng lựa chọn, xử lý thông tin, xây dựng mục tiêu, dự kiến và định hướng hoạt động thực tiễn", pit: "không có nghĩa ý thức có thể tùy ý tạo ra hiện thực mà không cần điều kiện vật chất", lv: [2,0,0] },
+  { t: "Vật chất và ý thức", c: "vật chất quyết định ý thức", core: "Vật chất quyết định nguồn gốc, nội dung, sự biến đổi và điều kiện thực hiện của ý thức", pit: "không phủ nhận vai trò tác động trở lại của ý thức", lv: [1,1,1] },
+  { t: "Vật chất và ý thức", c: "ý thức tác động trở lại vật chất", core: "Ý thức tác động trở lại hiện thực thông qua hoạt động thực tiễn của con người", pit: "không phải ý nghĩ tự nó làm thay đổi thế giới mà không qua hành động", lv: [0,0,0] },
+  { t: "Vật chất và ý thức", c: "mối quan hệ vật chất – ý thức", core: "Vật chất quyết định ý thức; ý thức có tính độc lập tương đối và tác động trở lại vật chất thông qua thực tiễn", pit: "không được tuyệt đối hóa một chiều hoặc đảo ngược quan hệ quyết định", lv: [0,0,2] },
+  { t: "Vật chất và ý thức", c: "nguyên tắc khách quan", core: "Tôn trọng khách quan là xuất phát từ hiện thực, quy luật và điều kiện vật chất; đồng thời phát huy tính năng động chủ quan", pit: "không đồng nhất tôn trọng khách quan với thái độ thụ động, trông chờ", lv: [1,2,1] },
+
+  // Chủ đề 3: Hai nguyên lý cơ bản của phép biện chứng duy vật (61 - 90)
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "mối liên hệ phổ biến", core: "Mọi sự vật, hiện tượng đều tồn tại trong những mối liên hệ, tác động và quy định lẫn nhau", pit: "không có nghĩa mọi sự vật liên hệ trực tiếp, ngang nhau hoặc cùng mức độ", lv: [0,2,1] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "tính khách quan của liên hệ", core: "Mối liên hệ vốn có của sự vật, không phụ thuộc vào mong muốn chủ quan của con người", pit: "không thể tùy ý tạo ra hoặc xóa bỏ mối liên hệ khách quan", lv: [0,1,2] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "tính phổ biến của liên hệ", core: "Mối liên hệ tồn tại trong tự nhiên, xã hội và tư duy; trong mọi sự vật, hiện tượng", pit: "không chỉ tồn tại trong một lĩnh vực riêng lẻ", lv: [1,1,2] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "tính đa dạng, phong phú của liên hệ", core: "Mối liên hệ có nhiều loại: bên trong – bên ngoài, chủ yếu – thứ yếu, trực tiếp – gián tiếp, bản chất – không bản chất", pit: "không thể dùng một loại liên hệ để giải thích mọi tình huống", lv: [1,0,0] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "quan điểm toàn diện", core: "Quan điểm toàn diện yêu cầu xem xét sự vật trong tổng thể các mối liên hệ, xác định đúng mối liên hệ chủ yếu", pit: "không phải liệt kê mọi yếu tố mà không phân biệt vai trò", lv: [0,1,2] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "quan điểm lịch sử – cụ thể", core: "Quan điểm lịch sử – cụ thể yêu cầu xem xét sự vật trong điều kiện, hoàn cảnh, thời gian và không gian xác định", pit: "không áp dụng một kết luận bất biến cho mọi bối cảnh", lv: [0,0,0] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "nguyên lý phát triển", core: "Phát triển là khuynh hướng vận động đi lên, từ thấp đến cao, từ đơn giản đến phức tạp, từ kém hoàn thiện đến hoàn thiện hơn", pit: "không đồng nhất mọi biến đổi với phát triển", lv: [1,0,1] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "tính khách quan của phát triển", core: "Nguồn gốc của phát triển nằm trong bản thân sự vật, do giải quyết những mâu thuẫn bên trong và tác động của điều kiện liên quan", pit: "không phải do ý muốn chủ quan áp đặt", lv: [0,1,2] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "tính phổ biến của phát triển", core: "Phát triển diễn ra trong tự nhiên, xã hội và tư duy", pit: "không diễn ra theo đường thẳng tắp mà quanh co, phức tạp", lv: [1,1,2] },
+  { t: "Hai nguyên lý cơ bản của phép biện chứng duy vật", c: "tính kế thừa của phát triển", core: "Cái mới ra đời trên cơ sở phủ định có kế thừa những yếu tố tích cực của cái cũ", pit: "không phải xóa bỏ sạch trơn hoặc giữ nguyên toàn bộ cái cũ", lv: [2,0,0] },
+
+  // Chủ đề 4: Các quy luật cơ bản của phép biện chứng duy vật (91 - 120)
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "quy luật thống nhất và đấu tranh của các mặt đối lập", core: "Mâu thuẫn biện chứng là sự thống nhất và đấu tranh giữa các mặt đối lập trong cùng một sự vật, hiện tượng; là nguồn gốc, động lực của vận động và phát triển", pit: "không phải mọi bất đồng bên ngoài đều là mâu thuẫn biện chứng", lv: [1,2,0] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "mặt đối lập", core: "Mặt đối lập là những mặt, thuộc tính, khuynh hướng vận động trái ngược nhau nhưng cùng tồn tại trong một sự vật hoặc hệ thống", pit: "không chỉ là hai đối tượng khác nhau đứng bên ngoài nhau", lv: [1,0,1] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "sự thống nhất của các mặt đối lập", core: "Sự thống nhất chỉ sự nương tựa, ràng buộc, làm tiền đề tồn tại cho nhau giữa các mặt đối lập trong những điều kiện nhất định", pit: "không có nghĩa chúng hoàn toàn giống nhau hoặc không có xung đột", lv: [0,0,0] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "sự đấu tranh của các mặt đối lập", core: "Sự đấu tranh là sự tác động theo khuynh hướng bài trừ, phủ định lẫn nhau giữa các mặt đối lập", pit: "không nhất thiết luôn biểu hiện thành xung đột bạo lực", lv: [2,0,2] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "giải quyết mâu thuẫn", core: "Mâu thuẫn được giải quyết thông qua hoạt động và điều kiện cụ thể, làm cho sự vật cũ chuyển hóa hoặc sự vật mới ra đời", pit: "không thể giải quyết mâu thuẫn bằng cách che giấu hoặc né tránh vô thời hạn", lv: [1,0,1] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "quy luật chuyển hóa lượng – chất", core: "Những thay đổi về lượng đến một giới hạn nhất định, thông qua bước nhảy, làm thay đổi chất; chất mới lại tác động trở lại lượng", pit: "không phải mọi thay đổi nhỏ về lượng đều lập tức làm đổi chất", lv: [1,1,0] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "chất", core: "Chất là tính quy định khách quan vốn có của sự vật, là sự thống nhất hữu cơ các thuộc tính làm cho sự vật là nó", pit: "không phải chỉ là đánh giá tốt – xấu hoặc chất lượng theo nghĩa thông thường", lv: [1,0,0] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "lượng", core: "Lượng là tính quy định khách quan vốn có của sự vật về số lượng, quy mô, trình độ, nhịp điệu vận động và phát triển", pit: "không chỉ biểu hiện bằng con số đo đếm được", lv: [1,2,0] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "độ và điểm nút", core: "Độ là giới hạn mà trong đó lượng thay đổi chưa làm chất thay đổi căn bản; điểm nút là giới hạn mà tại đó sự thay đổi lượng dẫn tới bước nhảy", pit: "không được đồng nhất độ với một con số cố định trong mọi sự vật", lv: [0,2,1] },
+  { t: "Các quy luật cơ bản của phép biện chứng duy vật", c: "bước nhảy", core: "Bước nhảy là sự chuyển hóa về chất của sự vật do những thay đổi về lượng trước đó gây ra khi đạt điểm nút", pit: "không chỉ có một hình thức đột biến tức thời mà rất đa dạng", lv: [2,2,1] },
+
+  // Chủ đề 5: Các cặp phạm trù cơ bản của phép biện chứng duy vật (121 - 150)
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "cái riêng và cái chung", core: "Cái riêng là sự vật, hiện tượng, quá trình cụ thể; cái chung là những mặt, thuộc tính, quan hệ lặp lại ở nhiều cái riêng", pit: "không tồn tại cái chung tách rời hoàn toàn cái riêng", lv: [1,0,1] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "cái đơn nhất", core: "Cái đơn nhất là những đặc điểm chỉ có ở một sự vật, hiện tượng nhất định, không lặp lại ở sự vật khác trong phạm vi xem xét", pit: "không đồng nhất cái đơn nhất với cái riêng", lv: [1,0,2] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "quan hệ cái riêng – cái chung", core: "Cái chung chỉ tồn tại trong cái riêng, thông qua cái riêng; cái riêng tồn tại trong mối liên hệ với cái chung", pit: "không thể tuyệt đối hóa cái chung và xem nhẹ điều kiện riêng", lv: [0,2,1] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "nguyên nhân", core: "Nguyên nhân là sự tác động lẫn nhau giữa các mặt trong một sự vật hoặc giữa các sự vật, gây ra một biến đổi nhất định", pit: "không phải mọi sự kiện xảy ra trước đều là nguyên nhân", lv: [2,0,2] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "kết quả", core: "Kết quả là những biến đổi xuất hiện do sự tác động của nguyên nhân trong những điều kiện nhất định", pit: "không phải hiện tượng đi sau về thời gian nào cũng là kết quả của hiện tượng đi trước", lv: [0,0,1] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "điều kiện", core: "Điều kiện là những yếu tố cần thiết để nguyên nhân phát huy tác động và làm xuất hiện kết quả", pit: "không đồng nhất điều kiện với nguyên nhân trực tiếp", lv: [0,0,1] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "tất nhiên và ngẫu nhiên", core: "Tất nhiên do những nguyên nhân cơ bản, bên trong quyết định và trong điều kiện nhất định phải xảy ra; ngẫu nhiên có thể xảy ra hoặc không", pit: "không có nghĩa tất nhiên luôn biểu hiện trực tiếp, còn ngẫu nhiên hoàn toàn vô nguyên nhân", lv: [0,0,1] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "nội dung và hình thức", core: "Nội dung là tổng thể các yếu tố, quá trình tạo nên sự vật; hình thức là phương thức tồn tại và biểu hiện của nội dung", pit: "không thể tách rời hình thức khỏi nội dung hoặc tuyệt đối hóa một phía", lv: [1,2,1] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "bản chất và hiện tượng", core: "Bản chất là tổng hợp những mối liên hệ tất nhiên, tương đối ổn định bên trong; hiện tượng là sự biểu hiện ra bên ngoài của bản chất", pit: "không thể đồng nhất hiện tượng đơn lẻ với toàn bộ bản chất", lv: [2,1,0] },
+  { t: "Các cặp phạm trù cơ bản của phép biện chứng duy vật", c: "khả năng và hiện thực", core: "Khả năng là cái hiện chưa có nhưng sẽ có khi hội đủ điều kiện; hiện thực là cái đang tồn tại thực sự", pit: "không phải mọi khả năng đều tất yếu trở thành hiện thực", lv: [0,1,2] },
+
+  // Chủ đề 6: Lý luận nhận thức (151 - 180)
+  { t: "Lý luận nhận thức", c: "thực tiễn", core: "Thực tiễn là toàn bộ hoạt động vật chất có mục đích, mang tính lịch sử – xã hội của con người nhằm cải biến tự nhiên và xã hội", pit: "không đồng nhất thực tiễn với mọi hoạt động tinh thần hoặc suy nghĩ", lv: [2,2,0] },
+  { t: "Lý luận nhận thức", c: "vai trò cơ sở của thực tiễn", core: "Thực tiễn cung cấp tài liệu, đặt ra nhu cầu và thúc đẩy nhận thức phát triển", pit: "không phải nhận thức chỉ hình thành từ suy luận thuần túy", lv: [2,1,0] },
+  { t: "Lý luận nhận thức", c: "thực tiễn là động lực của nhận thức", core: "Nhu cầu và vấn đề nảy sinh trong hoạt động thực tiễn thúc đẩy con người tìm tòi tri thức mới", pit: "không có nghĩa mọi tri thức đều xuất hiện ngay lập tức khi có nhu cầu", lv: [1,0,0] },
+  { t: "Lý luận nhận thức", c: "thực tiễn là mục đích của nhận thức", core: "Nhận thức hướng tới phục vụ và định hướng hoạt động thực tiễn", pit: "không chỉ nhằm tích lũy tri thức tách rời đời sống", lv: [1,0,0] },
+  { t: "Lý luận nhận thức", c: "thực tiễn là tiêu chuẩn chân lý", core: "Thực tiễn là tiêu chuẩn khách quan để kiểm tra tính đúng đắn của tri thức, có tính tuyệt đối và tương đối", pit: "không thể lấy sự đồng thuận hoặc cảm giác cá nhân thay cho kiểm nghiệm thực tiễn", lv: [0,2,0] },
+  { t: "Lý luận nhận thức", c: "nhận thức cảm tính", core: "Nhận thức cảm tính gồm cảm giác, tri giác, biểu tượng; phản ánh trực tiếp sự vật khi chúng tác động vào giác quan", pit: "không thể thay thế nhận thức lý tính để nắm bắt bản chất sâu xa", lv: [2,2,2] },
+  { t: "Lý luận nhận thức", c: "nhận thức lý tính", core: "Nhận thức lý tính gồm khái niệm, phán đoán, suy luận; phản ánh gián tiếp, khái quát và sâu sắc hơn về sự vật", pit: "không thể tách rời dữ liệu cảm tính và thực tiễn", lv: [0,1,1] },
+  { t: "Lý luận nhận thức", c: "chân lý", core: "Chân lý là tri thức phù hợp với hiện thực khách quan và được thực tiễn kiểm nghiệm", pit: "không đồng nhất chân lý với ý kiến số đông chưa qua kiểm chứng", lv: [1,2,1] },
+  { t: "Lý luận nhận thức", c: "tính khách quan của chân lý", core: "Nội dung chân lý phản ánh hiện thực khách quan, không phụ thuộc ý muốn chủ quan của con người", pit: "không có nghĩa cách diễn đạt và phạm vi tri thức không chịu ảnh hưởng lịch sử", lv: [0,0,1] },
+  { t: "Lý luận nhận thức", c: "tính cụ thể của chân lý", core: "Chân lý luôn gắn với điều kiện, hoàn cảnh, phạm vi và quan hệ xác định", pit: "không áp dụng một tri thức đúng trong mọi điều kiện mà không xem xét giới hạn", lv: [1,0,1] },
+
+  // Chủ đề 7: Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất (181 - 210)
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "sản xuất vật chất", core: "Sản xuất vật chất là quá trình con người sử dụng công cụ lao động tác động vào tự nhiên, tạo ra của cải vật chất đáp ứng nhu cầu tồn tại và phát triển", pit: "không chỉ là hoạt động trao đổi, phân phối hoặc tiêu dùng", lv: [2,0,0] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "vai trò sản xuất vật chất", core: "Sản xuất vật chất là cơ sở của sự tồn tại và phát triển xã hội, quyết định những điều kiện sinh hoạt vật chất của xã hội", pit: "không có nghĩa các yếu tố chính trị, văn hóa không có tác động", lv: [2,1,0] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "phương thức sản xuất", core: "Phương thức sản xuất là cách thức con người tiến hành sản xuất vật chất trong một giai đoạn lịch sử nhất định, thống nhất lực lượng sản xuất và quan hệ sản xuất", pit: "không chỉ là trình độ công nghệ hoặc cách tổ chức doanh nghiệp", lv: [1,1,0] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "lực lượng sản xuất", core: "Lực lượng sản xuất biểu hiện mối quan hệ giữa con người với tự nhiên trong quá trình sản xuất, gồm người lao động và tư liệu sản xuất", pit: "không đồng nhất lực lượng sản xuất chỉ với máy móc thiết bị", lv: [1,2,2] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "người lao động", core: "Người lao động là chủ thể của quá trình sản xuất, có tri thức, kỹ năng, kinh nghiệm và năng lực sáng tạo", pit: "không thể xem người lao động chỉ như một bộ phận kỹ thuật của máy móc", lv: [1,0,2] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "tư liệu sản xuất", core: "Tư liệu sản xuất gồm tư liệu lao động và đối tượng lao động mà con người sử dụng trong sản xuất", pit: "không đồng nhất tư liệu sản xuất với tư liệu lao động", lv: [1,0,1] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "quan hệ sản xuất", core: "Quan hệ sản xuất là quan hệ giữa người với người trong quá trình sản xuất, gồm sở hữu tư liệu sản xuất, tổ chức – quản lý và phân phối sản phẩm", pit: "không phải quan hệ kỹ thuật giữa người với máy móc", lv: [0,0,2] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "quan hệ sở hữu", core: "Quan hệ sở hữu tư liệu sản xuất là quan hệ giữa các chủ thể đối với tư liệu sản xuất, giữ vị trí nền tảng trong quan hệ sản xuất", pit: "không phải chỉ là quyền sử dụng tài sản cá nhân trong mọi trường hợp", lv: [0,0,0] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "quy luật phù hợp", core: "Quan hệ sản xuất phải phù hợp với trình độ phát triển của lực lượng sản xuất; sự phù hợp mang tính lịch sử, tương đối và vận động", pit: "không có nghĩa quan hệ sản xuất luôn tự động thay đổi đồng thời với công nghệ", lv: [2,1,0] },
+  { t: "Chủ nghĩa duy vật lịch sử: sản xuất vật chất và phương thức sản xuất", c: "cơ sở hạ tầng và kiến trúc thượng tầng", core: "Cơ sở hạ tầng là toàn bộ quan hệ sản xuất hợp thành cơ cấu kinh tế của xã hội; kiến trúc thượng tầng gồm các quan điểm, thiết chế tương ứng", pit: "không đồng nhất cơ sở hạ tầng với hạ tầng kỹ thuật như đường sá, điện nước", lv: [1,2,1] },
+
+  // Chủ đề 8: Tồn tại xã hội và ý thức xã hội (211 - 240)
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "tồn tại xã hội", core: "Tồn tại xã hội là toàn bộ sinh hoạt vật chất và những điều kiện sinh hoạt vật chất của xã hội trong những giai đoạn lịch sử nhất định", pit: "không chỉ là dân số hoặc môi trường tự nhiên riêng lẻ", lv: [0,1,2] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "ý thức xã hội", core: "Ý thức xã hội là mặt tinh thần của đời sống xã hội, bao gồm những quan điểm, tư tưởng, tình cảm, tâm trạng, tập quán... nảy sinh từ tồn tại xã hội", pit: "không đồng nhất với ý thức cá nhân của một người", lv: [1,1,0] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "quan hệ tồn tại xã hội – ý thức xã hội", core: "Tồn tại xã hội quyết định ý thức xã hội; ý thức xã hội có tính độc lập tương đối và tác động trở lại tồn tại xã hội", pit: "không phải quan hệ một chiều, giản đơn hoặc cơ học", lv: [0,2,1] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "tính độc lập tương đối", core: "Ý thức xã hội có thể lạc hậu, vượt trước, kế thừa và tác động qua lại giữa các hình thái; đồng thời tác động trở lại tồn tại xã hội", pit: "không có nghĩa ý thức xã hội tồn tại độc lập tuyệt đối với đời sống vật chất", lv: [2,1,0] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "ý thức xã hội lạc hậu", core: "Một số quan niệm, tập quán có thể tồn tại dai dẳng sau khi cơ sở xã hội đã thay đổi do sức mạnh thói quen, lợi ích và truyền thống", pit: "không phải mọi giá trị truyền thống đều lạc hậu", lv: [2,1,0] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "ý thức xã hội vượt trước", core: "Tư tưởng khoa học, tiến bộ có thể dự báo, phản ánh những xu hướng và nhu cầu phát triển khách quan của xã hội", pit: "không phải mong muốn chủ quan nào cũng là ý thức vượt trước", lv: [0,0,1] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "tính kế thừa của ý thức xã hội", core: "Tư tưởng của mỗi thời đại thường tiếp thu có chọn lọc những giá trị tinh thần của các thời đại trước", pit: "không phải sao chép nguyên xi hay phủ định sạch trơn di sản cũ", lv: [2,2,2] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "các hình thái ý thức xã hội", core: "Các hình thái cơ bản gồm chính trị, pháp quyền, đạo đức, tôn giáo, nghệ thuật, khoa học và triết học", pit: "không phải các hình thái này tách biệt tuyệt đối hoặc không tác động lẫn nhau", lv: [0,1,0] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "ý thức chính trị", core: "Ý thức chính trị phản ánh quan hệ, lợi ích, địa vị và thái độ của các giai cấp, cộng đồng đối với quyền lực nhà nước", pit: "không đồng nhất với mọi ý kiến cá nhân về một sự kiện thời sự", lv: [0,0,1] },
+  { t: "Tồn tại xã hội và ý thức xã hội", c: "ý thức pháp quyền", core: "Ý thức pháp quyền phản ánh thái độ, quan niệm và tư tưởng của con người về pháp luật, quyền và nghĩa vụ pháp lý", pit: "không đồng nhất với hệ thống văn bản pháp luật đang có hiệu lực", lv: [2,0,1] },
+
+  // Chủ đề 9: Giai cấp, nhà nước và cách mạng xã hội (241 - 270)
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "giai cấp", core: "Giai cấp là những tập đoàn người lớn khác nhau về địa vị trong hệ thống sản xuất xã hội, quan hệ đối với tư liệu sản xuất, vai trò tổ chức lao động và cách thức hưởng thụ của cải", pit: "không chỉ phân chia con người theo mức thu nhập hoặc nghề nghiệp", lv: [2,2,0] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "nguồn gốc giai cấp", core: "Giai cấp xuất hiện trong những điều kiện lịch sử nhất định, gắn với sự phát triển lực lượng sản xuất, phân công lao động xã hội và chế độ tư hữu về tư liệu sản xuất", pit: "không phải giai cấp tồn tại vĩnh viễn trong mọi xã hội", lv: [2,0,1] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "đấu tranh giai cấp", core: "Đấu tranh giai cấp là cuộc đấu tranh giữa các giai cấp có lợi ích cơ bản đối lập trong một xã hội có giai cấp", pit: "không chỉ giới hạn ở xung đột vũ trang mà gồm kinh tế, chính trị, tư tưởng", lv: [2,1,2] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "nhà nước", core: "Nhà nước là tổ chức quyền lực chính trị công cộng đặc biệt, có bộ máy chuyên trách quản lý và cưỡng chế, thực hiện chức năng trong xã hội có đối kháng giai cấp", pit: "không đồng nhất nhà nước với toàn thể xã hội hoặc một tổ chức tự nguyện", lv: [1,0,0] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "đặc trưng nhà nước", core: "Nhà nước quản lý dân cư theo lãnh thổ, có quyền lực công cộng đặc biệt, chủ quyền và hệ thống thuế để duy trì bộ máy", pit: "không phải mọi tổ chức xã hội đều có đầy đủ các đặc trưng này", lv: [0,1,1] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "chức năng nhà nước", core: "Nhà nước thực hiện chức năng đối nội và đối ngoại; nội dung cụ thể phụ thuộc bản chất và điều kiện lịch sử của nhà nước", pit: "không thể tách rời chức năng giai cấp với chức năng xã hội", lv: [1,1,1] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "cách mạng xã hội", core: "Cách mạng xã hội là sự biến đổi căn bản về chất trong lĩnh vực xã hội, thay thế hình thái kinh tế – xã hội lỗi thời bằng hình thái mới tiến bộ hơn", pit: "không đồng nhất cách mạng xã hội với một cuộc cải cách nhỏ hoặc thay đổi nhân sự", lv: [1,0,0] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "điều kiện cách mạng xã hội", core: "Cách mạng xã hội nảy sinh khi mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất phát triển gay gắt, cùng các điều kiện chủ quan và khách quan khác", pit: "không thể chỉ dựa vào ý chí của một nhóm người", lv: [2,0,0] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "hình thái kinh tế – xã hội", core: "Hình thái kinh tế – xã hội là xã hội ở một giai đoạn lịch sử nhất định với kiểu quan hệ sản xuất đặc trưng phù hợp trình độ lực lượng sản xuất và kiến trúc thượng tầng tương ứng", pit: "không chỉ là một mô hình chính trị hoặc tên gọi của một quốc gia", lv: [2,0,0] },
+  { t: "Giai cấp, nhà nước và cách mạng xã hội", c: "quá trình lịch sử – tự nhiên", core: "Sự phát triển xã hội tuân theo quy luật khách quan nhưng diễn ra thông qua hoạt động có ý thức của con người, với con đường và hình thức đa dạng", pit: "không phải tiến trình xã hội diễn ra tự động, đồng nhất ở mọi quốc gia", lv: [0,1,2] },
+
+  // Chủ đề 10: Con người và vai trò của quần chúng nhân dân trong lịch sử (271 - 300)
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "con người là thực thể sinh học – xã hội", core: "Con người vừa mang bản tính sinh học, vừa là thực thể xã hội; trong đó bản chất con người được hình thành và phát triển trong các quan hệ xã hội", pit: "không thể giản lược con người thành sinh vật sinh học hoặc ý thức thuần túy", lv: [0,1,1] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "bản chất con người", core: "Bản chất con người trong tính hiện thực là tổng hòa những quan hệ xã hội", pit: "không phải một thuộc tính bất biến, tách khỏi hoàn cảnh lịch sử – xã hội", lv: [0,2,2] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "cá nhân và xã hội", core: "Cá nhân hình thành, phát triển trong xã hội; xã hội được tạo nên từ hoạt động của các cá nhân trong những quan hệ lịch sử cụ thể", pit: "không tuyệt đối hóa cá nhân hoặc hòa tan cá nhân vào tập thể", lv: [2,1,0] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "vai trò quần chúng nhân dân", core: "Quần chúng nhân dân là lực lượng sáng tạo chân chính ra lịch sử, trước hết thông qua sản xuất vật chất và hoạt động thực tiễn xã hội", pit: "không phủ nhận vai trò của cá nhân lãnh tụ và nhân vật lịch sử", lv: [0,1,0] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "vai trò cá nhân lãnh tụ", core: "Cá nhân kiệt xuất có thể nhận thức xu thế, tổ chức, tập hợp và thúc đẩy phong trào; vai trò đó chỉ phát huy trong điều kiện lịch sử nhất định", pit: "không xem lãnh tụ là người tự mình tạo ra lịch sử ngoài quần chúng và điều kiện khách quan", lv: [1,2,0] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "lao động và sự hình thành con người", core: "Lao động góp phần hình thành con người, phát triển năng lực, ngôn ngữ, tư duy và các quan hệ xã hội", pit: "không nên diễn giải lao động như yếu tố duy nhất, tách khỏi giao tiếp và đời sống cộng đồng", lv: [1,1,0] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "tha hóa con người", core: "Tha hóa biểu hiện ở tình trạng sản phẩm, hoạt động hoặc quan hệ do con người tạo ra quay lại chi phối, thống trị con người trong những điều kiện xã hội nhất định", pit: "không đồng nhất mọi áp lực hoặc mọi công việc khó khăn với tha hóa", lv: [2,1,0] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "tự do và tất yếu", core: "Tự do không phải hành động tùy tiện; tự do gắn với nhận thức và vận dụng các quy luật khách quan trong hoạt động thực tiễn", pit: "không phải biết quy luật là có thể xóa bỏ mọi giới hạn khách quan", lv: [1,2,0] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "môi trường tự nhiên và xã hội", core: "Môi trường tự nhiên và xã hội tạo điều kiện, giới hạn cho con người; con người tác động trở lại và cải biến môi trường bằng hoạt động thực tiễn", pit: "không thể tách rời con người khỏi điều kiện sinh thái và môi trường xã hội cụ thể", lv: [1,2,2] },
+  { t: "Con người và vai trò của quần chúng nhân dân trong lịch sử", c: "vai trò thực tiễn trong phát triển cá nhân", core: "Năng lực và phẩm chất cá nhân được hình thành, kiểm nghiệm và phát triển thông qua hoạt động thực tiễn và các quan hệ xã hội", pit: "không thể đánh giá con người chỉ qua lời tự nhận hoặc tiềm năng chưa được kiểm nghiệm", lv: [0,0,0] }
+];
+
+// Deterministic pseudo-random shuffle for consistent option ordering per question ID
+function seededShuffle(array, seed) {
+  const arr = array.slice();
+  let s = seed * 9301 + 49297;
+  for (let i = arr.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// Build complete 300 QUESTIONS & 100 THEORY items
+const LEVEL_NAMES = ["Thông hiểu", "Vận dụng thấp", "Vận dụng cao"];
+const QUESTIONS = [];
+const THEORY = [];
+
+RAW_CONCEPTS.forEach((item, idx) => {
+  const qIds = [idx * 3 + 1, idx * 3 + 2, idx * 3 + 3];
+  THEORY.push({
+    topic: item.t,
+    concept: item.c,
+    core: item.core,
+    pitfall: `Cần tránh cách hiểu sai rằng ${item.pit}.`,
+    q_ids: qIds
+  });
+
+  const stems = [
+    `Phát biểu nào sau đây diễn đạt chính xác nhất nội dung của “${item.c}” trong Triết học Mác – Lênin?`,
+    `Trong nghiên cứu một vấn đề thực tiễn, người học cần hiểu đúng “${item.c}” như thế nào?`,
+    `Khi phân tích một tình huống xã hội có nhiều yếu tố tác động, cách hiểu nào về “${item.c}” là phù hợp nhất?`
+  ];
+
+  for (let k = 0; k < 3; k++) {
+    const id = idx * 3 + k + 1;
+    const lvIdx = item.lv[k];
+    const level = LEVEL_NAMES[lvIdx];
+    let correctText = "";
+    let distractors = [];
+    let explanation = "";
+
+    if (lvIdx === 0) {
+      correctText = `${item.core}.`;
+      distractors = [
+        `Đó là cách hiểu cho rằng ${item.pit}.`,
+        `Đó là hiện tượng riêng lẻ, không có mối liên hệ với những điều kiện lịch sử và thực tiễn.`,
+        `Đó là nhận xét chủ quan, chỉ đúng khi phù hợp với mong muốn của cá nhân.`
+      ];
+      explanation = `Đáp án đúng vì ${item.core}. Cần tránh cách hiểu sai rằng ${item.pit}. Khái niệm phải được đặt trong hệ thống lý luận và điều kiện cụ thể.`;
+    } else if (lvIdx === 1) {
+      correctText = `Vận dụng đúng luận điểm về ${item.c} để giải thích tình huống trên cơ sở dữ kiện và điều kiện cụ thể.`;
+      distractors = [
+        `Tuyệt đối hóa một khía cạnh của ${item.c}, coi nó đúng trong mọi hoàn cảnh.`,
+        `Phủ nhận vai trò của ${item.c} và thay thế bằng ý muốn chủ quan.`,
+        `Đồng nhất ${item.c} với một biểu hiện đơn lẻ, không xét các quan hệ liên quan.`
+      ];
+      explanation = `Đáp án đúng vì cần vận dụng nội dung cốt lõi của ${item.c}: ${item.core}. Các phương án còn lại mắc lỗi giản lược, chủ quan hoặc tuyệt đối hóa. Khi áp dụng phải xác định đúng phạm vi, dữ kiện và điều kiện của tình huống.`;
+    } else {
+      correctText = `Phân tích ${item.c} trong mối liên hệ với các yếu tố liên quan, điều kiện lịch sử – cụ thể và kết quả kiểm nghiệm thực tiễn.`;
+      distractors = [
+        `Chỉ cần nhắc lại định nghĩa ${item.c}, không cần khảo sát tình hình cụ thể.`,
+        `Chọn một biểu hiện dễ quan sát rồi suy rộng thành kết luận cho toàn bộ vấn đề.`,
+        `Có thể bỏ qua các quy luật khách quan nếu mục tiêu đặt ra là tích cực.`
+      ];
+      explanation = `Đáp án đúng vì vận dụng lý luận phải gắn với điều kiện lịch sử – cụ thể và kiểm nghiệm thực tiễn. Cơ sở lý luận là: ${item.core}. Các phương án sai thể hiện lối tư duy giáo điều, duy ý chí hoặc suy luận vội vàng từ hiện tượng riêng lẻ.`;
+    }
+
+    const allOpts = seededShuffle([
+      { text: correctText, isCorrect: true },
+      { text: distractors[0], isCorrect: false },
+      { text: distractors[1], isCorrect: false },
+      { text: distractors[2], isCorrect: false }
+    ], id * 17 + k);
+
+    const keys = ['A', 'B', 'C', 'D'];
+    const options = {};
+    let answer = 'A';
+    allOpts.forEach((o, i) => {
+      options[keys[i]] = o.text;
+      if (o.isCorrect) answer = keys[i];
+    });
+
+    QUESTIONS.push({
+      id,
+      topic: item.t,
+      level,
+      q: stems[k],
+      options,
+      answer,
+      explanation
+    });
+  }
+});
+
+const TOPICS = [...new Set(QUESTIONS.map(q => q.topic))];
+
+/* ============================================================================
+ * 2. STATE & LOCALSTORAGE MANAGEMENT
+ * ============================================================================ */
+const KEYS = {
+  USED_POOL: 'triet_v2_used_pool',
+  REVIEW_ANS: 'triet_v2_review_ans',
+  WRONG_IDS: 'triet_v2_wrong_ids',
+  STREAK: 'triet_v2_streak',
+  THEME: 'triet_v2_theme',
+  AUTO_REMOVE: 'triet_v2_auto_remove_wrong'
+};
+
+let state = {
+  usedIds: JSON.parse(localStorage.getItem(KEYS.USED_POOL) || '[]'),
+  reviewAnswers: JSON.parse(localStorage.getItem(KEYS.REVIEW_ANS) || '{}'), // { qid: 'A' }
+  wrongIds: JSON.parse(localStorage.getItem(KEYS.WRONG_IDS) || '[]'),
+  streak: parseInt(localStorage.getItem(KEYS.STREAK) || '0', 10),
+  autoRemoveWrong: localStorage.getItem(KEYS.AUTO_REMOVE) === 'true',
+
+  // Exam session
+  examQuestions: [],
+  examAnswers: {},
+  examSubmitted: false,
+  timerInterval: null,
+  secondsLeft: 3600,
+
+  // Review pagination
+  reviewPage: 1,
+  reviewPerPage: 10,
+
+  // Wrong tab session
+  wrongFilterTopic: '',
+  wrongOrder: [],
+  wrongSessionAnswers: {}
+};
+
+function saveState() {
+  localStorage.setItem(KEYS.USED_POOL, JSON.stringify(state.usedIds));
+  localStorage.setItem(KEYS.REVIEW_ANS, JSON.stringify(state.reviewAnswers));
+  localStorage.setItem(KEYS.WRONG_IDS, JSON.stringify(state.wrongIds));
+  localStorage.setItem(KEYS.STREAK, String(state.streak));
+  localStorage.setItem(KEYS.AUTO_REMOVE, String(state.autoRemoveWrong));
+  updateGlobalUI();
+}
+
+function addWrongId(qid) {
+  if (!state.wrongIds.includes(qid)) {
+    state.wrongIds.unshift(qid);
+    saveState();
+    return true;
+  }
+  return false;
+}
+
+function removeWrongId(qid) {
+  state.wrongIds = state.wrongIds.filter(id => id !== qid);
+  delete state.wrongSessionAnswers[qid];
+  saveState();
+}
+
+function updateStreak(isCorrect) {
+  if (isCorrect) {
+    state.streak++;
+  } else {
+    state.streak = 0;
+  }
+  saveState();
+}
+
+/* ============================================================================
+ * 3. UI HELPERS (TOAST, MODAL, DARK MODE, CONFETTI, GLOBAL STATS)
+ * ============================================================================ */
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  const styles = {
+    success: 'bg-emerald-600 text-white shadow-emerald-500/30',
+    error: 'bg-rose-600 text-white shadow-rose-500/30',
+    warning: 'bg-amber-500 text-white shadow-amber-500/30',
+    info: 'bg-slate-900 dark:bg-indigo-600 text-white shadow-slate-900/20'
+  };
+  el.className = `pointer-events-auto px-4 py-3 rounded-xl text-sm font-semibold shadow-lg flex items-center justify-between gap-3 animate-fade-up ${styles[type] || styles.info}`;
+  el.innerHTML = `<span>${msg}</span>`;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    el.style.transition = '0.25s ease';
+    setTimeout(() => el.remove(), 250);
+  }, 2800);
+}
+
+let modalCallback = null;
+function openModal(title, desc, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  modalCallback = onConfirm;
+  const modal = document.getElementById('confirm-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+function closeModal() {
+  const modal = document.getElementById('confirm-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  modalCallback = null;
+}
+document.getElementById('modal-cancel').onclick = closeModal;
+document.getElementById('modal-confirm').onclick = () => {
+  if (modalCallback) modalCallback();
+  closeModal();
+};
+
+function initTheme() {
+  const saved = localStorage.getItem(KEYS.THEME);
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = saved ? saved === 'dark' : prefersDark;
+  document.documentElement.classList.toggle('dark', isDark);
+  document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+  document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+}
+function toggleDarkMode() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem(KEYS.THEME, isDark ? 'dark' : 'light');
+  document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+  document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+}
+
+function updateGlobalUI() {
+  document.getElementById('header-streak').textContent = state.streak;
+  document.getElementById('wrong-badge').textContent = state.wrongIds.length;
+  const answeredCount = Object.keys(state.reviewAnswers).length;
+  document.getElementById('header-progress-text').textContent = `${answeredCount}/300`;
+
+  // Update Review Progress Bar
+  let correctCount = 0;
+  let wrongCount = 0;
+  Object.entries(state.reviewAnswers).forEach(([id, ans]) => {
+    const q = QUESTIONS.find(x => x.id === Number(id));
+    if (q) {
+      if (q.answer === ans) correctCount++;
+      else wrongCount++;
+    }
+  });
+  const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+  document.getElementById('review-stat-correct').textContent = `Đúng: ${correctCount}`;
+  document.getElementById('review-stat-wrong').textContent = `Sai: ${wrongCount}`;
+  document.getElementById('review-stat-pct').textContent = `${pct}%`;
+  document.getElementById('review-progress-bar').style.width = `${pct}%`;
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#3b82f6'];
+  const particles = Array.from({ length: 110 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height * 0.5,
+    w: Math.random() * 8 + 5,
+    h: Math.random() * 5 + 4,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vy: Math.random() * 3 + 2.5,
+    vx: Math.random() * 2 - 1,
+    rot: Math.random() * 360,
+    vrot: Math.random() * 6 - 3
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 160) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+/* ============================================================================
+ * 4. NAVIGATION & FILTERS INIT
+ * ============================================================================ */
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const active = btn.dataset.tab === tabName;
+    if (active) {
+      btn.className = 'nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-indigo-950 shadow-md';
+    } else {
+      btn.className = 'nav-tab shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/10 text-indigo-100 hover:bg-white/20';
+    }
+  });
+
+  if (tabName === 'review') renderReview(state.reviewPage);
+  if (tabName === 'wrong') renderWrongTab();
+  if (tabName === 'explain') renderExplanations();
+  if (tabName === 'theory') renderTheory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function initFilters() {
+  ['review-topic', 'explain-topic', 'theory-topic'].forEach(id => {
+    const sel = document.getElementById(id);
+    TOPICS.forEach((t, i) => {
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = `${i + 1}. ${t}`;
+      sel.appendChild(opt);
+    });
+  });
+  document.getElementById('wrong-auto-remove').checked = state.autoRemoveWrong;
+}
+
+/* ============================================================================
+ * 5. TAB 1: THI RANDOM (50 CÂU / 60 PHÚT)
+ * ============================================================================ */
+function updatePoolStats() {
+  const usedSet = new Set(state.usedIds);
+  const remaining = QUESTIONS.length - usedSet.size;
+  document.getElementById('exam-pool-stats').innerHTML = `
+    <div class="bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <div><div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Tổng ngân hàng</div><div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">${QUESTIONS.length}</div></div>
+      <span class="text-2xl">📚</span>
+    </div>
+    <div class="bg-indigo-50/70 dark:bg-indigo-950/40 rounded-xl p-4 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-between">
+      <div><div class="text-xs font-semibold text-indigo-600 dark:text-indigo-300">Đã đưa vào đề thi</div><div class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-300 mt-0.5">${usedSet.size}</div></div>
+      <span class="text-2xl">✅</span>
+    </div>
+    <div class="bg-emerald-50/70 dark:bg-emerald-950/40 rounded-xl p-4 border border-emerald-100 dark:border-emerald-900/50 flex items-center justify-between">
+      <div><div class="text-xs font-semibold text-emerald-600 dark:text-emerald-300">Còn lại chưa trùng</div><div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5">${remaining}</div></div>
+      <span class="text-2xl">✨</span>
+    </div>
+  `;
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startNewExam() {
+  clearInterval(state.timerInterval);
+  state.examSubmitted = false;
+  state.examAnswers = {};
+  document.getElementById('exam-result-card').classList.add('hidden');
+  document.getElementById('btn-submit-exam').classList.remove('hidden');
+
+  const usedSet = new Set(state.usedIds);
+  const pool = QUESTIONS.filter(q => !usedSet.has(q.id));
+
+  if (pool.length < 50) {
+    const needed = 50 - pool.length;
+    const extra = state.usedIds
+      .filter(id => !pool.some(p => p.id === id))
+      .slice(0, needed)
+      .map(id => QUESTIONS.find(q => q.id === id))
+      .filter(Boolean);
+    state.examQuestions = shuffleArr(pool.concat(extra)).slice(0, 50);
+    state.usedIds = state.examQuestions.map(q => q.id);
+    showToast('Đã hết câu mới! Hệ thống tự xoay vòng kho câu hỏi không trùng trong đề.', 'warning');
+  } else {
+    state.examQuestions = shuffleArr(pool).slice(0, 50);
+    state.usedIds = Array.from(new Set(state.usedIds.concat(state.examQuestions.map(q => q.id))));
+    showToast('Đã tạo đề thi mới 50 câu! Chúc bạn làm bài thật tốt.', 'success');
+  }
+  saveState();
+  updatePoolStats();
+
+  state.secondsLeft = 60 * 60;
+  document.getElementById('exam-hud').classList.remove('hidden');
+  document.getElementById('exam-workspace').classList.remove('hidden');
+  renderExam();
+  updateExamHUD();
+
+  state.timerInterval = setInterval(() => {
+    state.secondsLeft--;
+    updateExamHUD();
+    if (state.secondsLeft <= 0) {
+      clearInterval(state.timerInterval);
+      submitExam();
+      showToast('Hết giờ làm bài! Hệ thống đã tự động nộp bài.', 'warning');
+    }
+  }, 1000);
+}
+
+function confirmResetPool() {
+  openModal(
+    'Reset kho câu chưa thi?',
+    'Toàn bộ 300 câu hỏi sẽ được đưa về trạng thái chưa thi để bạn bắt đầu chu kỳ random mới.',
+    () => {
+      state.usedIds = [];
+      saveState();
+      updatePoolStats();
+      showToast('Đã reset kho câu hỏi chưa thi về 300/300.', 'info');
+    }
+  );
+}
+
+function updateExamHUD() {
+  const m = Math.floor(state.secondsLeft / 60);
+  const s = state.secondsLeft % 60;
+  const timerEl = document.getElementById('exam-timer');
+  timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  if (state.secondsLeft <= 300) {
+    timerEl.className = 'text-xl sm:text-2xl font-extrabold tabular-nums text-rose-600 dark:text-rose-400 animate-pulse';
+  } else {
+    timerEl.className = 'text-xl sm:text-2xl font-extrabold tabular-nums text-indigo-600 dark:text-indigo-400';
+  }
+  const done = Object.keys(state.examAnswers).length;
+  document.getElementById('exam-progress-label').textContent = `${done}/${state.examQuestions.length}`;
+  document.getElementById('exam-progress-bar').style.width = `${(done / state.examQuestions.length) * 100}%`;
+}
+
+function renderExam() {
+  const container = document.getElementById('exam-questions');
+  const navGrid = document.getElementById('exam-nav-grid');
+  navGrid.innerHTML = '';
+
+  container.innerHTML = state.examQuestions.map((q, idx) => {
+    const chosen = state.examAnswers[q.id];
+    const optsHtml = ['A', 'B', 'C', 'D'].map(k => {
+      let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500';
+      let badgeCls = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+
+      if (state.examSubmitted) {
+        if (k === q.answer) {
+          cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold';
+          badgeCls = 'bg-emerald-500 text-white border-emerald-500';
+        } else if (k === chosen && k !== q.answer) {
+          cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+          badgeCls = 'bg-rose-500 text-white border-rose-500';
+        }
+      } else if (k === chosen) {
+        cls = 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 ring-1 ring-indigo-500';
+        badgeCls = 'bg-indigo-600 text-white border-indigo-600';
+      }
+
+      return `
+        <button type="button" ${state.examSubmitted ? 'disabled' : ''} onclick="pickExamAnswer(${q.id}, '${k}')"
+          class="opt-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border text-sm transition ${cls} ${state.examSubmitted ? 'disabled cursor-default' : 'cursor-pointer'}">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeCls}">${k}</span>
+          <span class="leading-relaxed">${q.options[k]}</span>
+        </button>
+      `;
+    }).join('');
+
+    const navBtn = document.createElement('button');
+    let navCls = 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+    if (state.examSubmitted) {
+      navCls = chosen === q.answer
+        ? 'bg-emerald-500 text-white border-emerald-500'
+        : 'bg-rose-500 text-white border-rose-500';
+    } else if (chosen) {
+      navCls = 'bg-indigo-600 text-white border-indigo-600';
+    }
+    navBtn.className = `h-8 rounded-lg border text-xs font-bold transition ${navCls}`;
+    navBtn.textContent = idx + 1;
+    navBtn.onclick = () => document.getElementById('ex-q-' + q.id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    navGrid.appendChild(navBtn);
+
+    return `
+      <div id="ex-q-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">Câu ${idx + 1}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${q.id} • ${q.level}</span>
+          <span class="text-xs text-slate-400 dark:text-slate-500 truncate max-w-full">${q.topic}</span>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 leading-relaxed">${q.q}</h3>
+        <div class="space-y-2.5">${optsHtml}</div>
+        ${state.examSubmitted ? `
+          <div class="mt-4 p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border-l-4 border-indigo-500 text-sm text-slate-700 dark:text-slate-200 animate-fade-up">
+            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">💡 Đáp án đúng: ${q.answer}</div>
+            <p class="leading-relaxed">${q.explanation}</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function pickExamAnswer(qid, opt) {
+  if (state.examSubmitted) return;
+  state.examAnswers[qid] = opt;
+  updateExamHUD();
+  renderExam();
+}
+
+function confirmSubmitExam() {
+  if (state.examSubmitted) return;
+  const done = Object.keys(state.examAnswers).length;
+  const msg = done < state.examQuestions.length
+    ? `Bạn mới hoàn thành ${done}/${state.examQuestions.length} câu. Các câu bỏ trống sẽ bị tính sai và lưu vào kho Ôn câu sai. Bạn vẫn muốn nộp bài?`
+    : 'Bạn đã hoàn thành tất cả 50 câu. Xác nhận nộp bài và chấm điểm ngay?';
+  openModal('Nộp bài thi?', msg, submitExam);
+}
+
+function submitExam() {
+  if (state.examSubmitted) return;
+  clearInterval(state.timerInterval);
+  state.examSubmitted = true;
+  document.getElementById('btn-submit-exam').classList.add('hidden');
+
+  let correct = 0;
+  let wrongCount = 0;
+  let emptyCount = 0;
+  const topicStat = {};
+
+  state.examQuestions.forEach(q => {
+    if (!topicStat[q.topic]) topicStat[q.topic] = { ok: 0, total: 0 };
+    topicStat[q.topic].total++;
+    const ans = state.examAnswers[q.id];
+    if (ans === q.answer) {
+      correct++;
+      topicStat[q.topic].ok++;
+    } else {
+      if (!ans) emptyCount++;
+      else wrongCount++;
+      addWrongId(q.id);
+    }
+  });
+
+  const scoreNum = (correct / state.examQuestions.length) * 10;
+  const score = scoreNum.toFixed(2);
+  const totalMissed = wrongCount + emptyCount;
+
+  if (scoreNum >= 8.0) {
+    launchConfetti();
+    showToast(`Xuất sắc! Bạn đạt ${score}/10 điểm! 🎉`, 'success');
+  } else {
+    showToast(`Hoàn thành bài thi: ${score}/10 điểm. Đã lưu ${totalMissed} câu sai vào kho ôn tập.`, 'info');
+  }
+
+  const resCard = document.getElementById('exam-result-card');
+  resCard.classList.remove('hidden');
+  resCard.innerHTML = `
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">Kết quả bài thi</div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">${score} <span class="text-lg font-semibold text-slate-400">/ 10 điểm</span></div>
+        <div class="flex flex-wrap gap-3 mt-2 text-sm font-semibold">
+          <span class="text-emerald-600 dark:text-emerald-400">✔ Đúng: ${correct}</span>
+          <span class="text-rose-600 dark:text-rose-400">✘ Sai: ${wrongCount}</span>
+          <span class="text-slate-500">○ Bỏ trống: ${emptyCount}</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        ${totalMissed > 0 ? `
+          <button onclick="switchTab('wrong')" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md shadow-rose-500/25 transition">
+            ⚡ Ôn ngay ${totalMissed} câu vừa sai
+          </button>
+        ` : ''}
+        <button onclick="startNewExam()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+          Làm đề mới
+        </button>
+      </div>
+    </div>
+    <div class="mt-4">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Phân tích theo chủ đề:</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        ${Object.entries(topicStat).map(([t, st]) => {
+          const pct = Math.round((st.ok / st.total) * 100);
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-xs">
+              <div class="font-bold text-slate-800 dark:text-slate-200 truncate" title="${t}">${t}</div>
+              <div class="flex justify-between items-center mt-1.5">
+                <span class="text-slate-500">${st.ok}/${st.total} câu đúng</span>
+                <span class="font-extrabold ${pct >= 80 ? 'text-emerald-600' : pct >= 50 ? 'text-amber-600' : 'text-rose-600'}">${pct}%</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  renderExam();
+  resCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ============================================================================
+ * 6. TAB 2: ÔN TẤT CẢ 300 CÂU (LÀM RỒI MỚI HIỆN ĐÁP ÁN & GIẢI THÍCH)
+ * ============================================================================ */
+function getFilteredReviewQuestions() {
+  const topic = document.getElementById('review-topic').value;
+  const level = document.getElementById('review-level').value;
+  const status = document.getElementById('review-status').value;
+  const kw = document.getElementById('review-search').value.trim().toLowerCase();
+
+  return QUESTIONS.filter(q => {
+    if (topic && q.topic !== topic) return false;
+    if (level && q.level !== level) return false;
+    const userAns = state.reviewAnswers[q.id];
+    if (status === 'unanswered' && userAns) return false;
+    if (status === 'correct' && userAns !== q.answer) return false;
+    if (status === 'wrong' && (!userAns || userAns === q.answer)) return false;
+    if (kw && !(q.q.toLowerCase().includes(kw) || q.explanation.toLowerCase().includes(kw) || String(q.id) === kw)) return false;
+    return true;
+  });
+}
+
+function renderReview(page = 1) {
+  state.reviewPage = page;
+  const list = getFilteredReviewQuestions();
+  const totalPages = Math.max(1, Math.ceil(list.length / state.reviewPerPage));
+  if (state.reviewPage > totalPages) state.reviewPage = totalPages;
+
+  document.getElementById('review-count').textContent = `Tìm thấy ${list.length} câu hỏi • Trang ${state.reviewPage}/${totalPages}`;
+  const slice = list.slice((state.reviewPage - 1) * state.reviewPerPage, state.reviewPage * state.reviewPerPage);
+
+  const container = document.getElementById('review-list');
+  if (slice.length === 0) {
+    container.innerHTML = `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+        <div class="text-4xl mb-2">🔍</div>
+        <h3 class="font-bold text-slate-900 dark:text-white">Không tìm thấy câu hỏi phù hợp</h3>
+        <p class="text-sm text-slate-500 mt-1">Hãy thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.</p>
+      </div>
+    `;
+  } else {
+    container.innerHTML = slice.map(q => renderInteractiveQuestionCard(q, 'review')).join('');
+  }
+
+  // Pagination
+  const pag = document.getElementById('review-pagination');
+  pag.innerHTML = '';
+  if (totalPages > 1) {
+    const addBtn = (label, p, active = false, disabled = false) => {
+      const b = document.createElement('button');
+      b.disabled = disabled;
+      b.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+        active
+          ? 'bg-indigo-600 text-white shadow-sm'
+          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 disabled:opacity-40'
+      }`;
+      b.textContent = label;
+      b.onclick = () => { renderReview(p); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      pag.appendChild(b);
+    };
+    addBtn('←', Math.max(1, state.reviewPage - 1), false, state.reviewPage === 1);
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || Math.abs(p - state.reviewPage) <= 2) {
+        addBtn(String(p), p, p === state.reviewPage);
+      } else if (Math.abs(p - state.reviewPage) === 3) {
+        const span = document.createElement('span');
+        span.className = 'px-1 text-slate-400 text-xs';
+        span.textContent = '...';
+        pag.appendChild(span);
+      }
+    }
+    addBtn('→', Math.min(totalPages, state.reviewPage + 1), false, state.reviewPage === totalPages);
+  }
+}
+
+function renderInteractiveQuestionCard(q, mode) {
+  const chosen = mode === 'review' ? state.reviewAnswers[q.id] : state.wrongSessionAnswers[q.id];
+  const isAnswered = Boolean(chosen);
+  const isCorrect = isAnswered && chosen === q.answer;
+
+  const optsHtml = ['A', 'B', 'C', 'D'].map(k => {
+    let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500';
+    let badgeCls = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600';
+
+    if (isAnswered) {
+      if (k === q.answer) {
+        cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 font-semibold';
+        badgeCls = 'bg-emerald-500 text-white border-emerald-500';
+      } else if (k === chosen && k !== q.answer) {
+        cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+        badgeCls = 'bg-rose-500 text-white border-rose-500';
+      } else {
+        cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+      }
+    }
+
+    const fn = mode === 'review' ? `pickReviewAnswer(${q.id}, '${k}')` : `pickWrongAnswer(${q.id}, '${k}')`;
+    return `
+      <button type="button" ${isAnswered ? 'disabled' : ''} onclick="${fn}"
+        class="opt-card w-full text-left flex items-start gap-3 p-3.5 rounded-xl border text-sm transition ${cls} ${isAnswered ? 'disabled cursor-default' : 'cursor-pointer'}">
+        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeCls}">${k}</span>
+        <span class="leading-relaxed">${q.options[k]}</span>
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border ${isAnswered ? (isCorrect ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800') : 'border-slate-200 dark:border-slate-800'} shadow-sm transition">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">Câu #${q.id}</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.level}</span>
+          <span class="text-xs text-slate-400 dark:text-slate-500">${q.topic}</span>
+        </div>
+        ${isAnswered ? `
+          <button onclick="${mode === 'review' ? `retryReviewQuestion(${q.id})` : `retryWrongQuestion(${q.id})`}"
+            class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            ↺ Làm lại câu này
+          </button>
+        ` : ''}
+      </div>
+
+      <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4 leading-relaxed">${q.q}</h3>
+      <div class="space-y-2.5">${optsHtml}</div>
+
+      ${isAnswered ? `
+        <div class="mt-4 p-4 rounded-xl ${isCorrect ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-emerald-500' : 'bg-rose-50/70 dark:bg-rose-950/30 border-l-4 border-rose-500'} text-sm animate-fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="font-extrabold ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+              ${isCorrect ? '🎉 Chính xác!' : `❌ Chưa đúng! Đáp án đúng là ${q.answer}`}
+            </span>
+            ${mode === 'wrong' && isCorrect ? `
+              <button onclick="markMastered(${q.id})" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm">
+                ✔ Đánh dấu đã thuộc (Xóa khỏi kho sai)
+              </button>
+            ` : ''}
+          </div>
+          <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${q.explanation}</p>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function pickReviewAnswer(qid, opt) {
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  state.reviewAnswers[qid] = opt;
+  const isCorrect = opt === q.answer;
+  updateStreak(isCorrect);
+  if (!isCorrect) {
+    const added = addWrongId(qid);
+    if (added) showToast(`Đã lưu Câu #${qid} vào kho Ôn câu sai`, 'warning');
+  }
+  saveState();
+  renderReview(state.reviewPage);
+}
+
+function retryReviewQuestion(qid) {
+  delete state.reviewAnswers[qid];
+  saveState();
+  renderReview(state.reviewPage);
+}
+
+function confirmResetReview() {
+  openModal(
+    'Làm mới tiến độ 300 câu?',
+    'Tất cả trạng thái đã làm trong mục Ôn 300 câu sẽ được xóa để bạn luyện tập lại từ đầu (Kho câu sai vẫn được giữ nguyên).',
+    () => {
+      state.reviewAnswers = {};
+      saveState();
+      renderReview(1);
+      showToast('Đã làm mới tiến độ ôn 300 câu.', 'info');
+    }
+  );
+}
+
+/* ============================================================================
+ * 7. TAB 3: ÔN TẬP CÂU SAI (TÍNH NĂNG MỚI)
+ * ============================================================================ */
+function toggleAutoRemoveWrong() {
+  state.autoRemoveWrong = document.getElementById('wrong-auto-remove').checked;
+  saveState();
+}
+
+function renderWrongTab() {
+  const wrongQuestions = state.wrongIds
+    .map(id => QUESTIONS.find(q => q.id === id))
+    .filter(Boolean);
+
+  const statsBox = document.getElementById('wrong-topic-stats');
+  const chipsBox = document.getElementById('wrong-topic-chips');
+  const listBox = document.getElementById('wrong-list');
+
+  if (wrongQuestions.length === 0) {
+    statsBox.classList.add('hidden');
+    listBox.innerHTML = `
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 sm:p-14 text-center border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mb-4">🏆</div>
+        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Tuyệt vời! Bạn chưa có câu sai nào</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-2 mb-6">Khi bạn làm sai bất kỳ câu nào ở chế độ Thi Random hoặc Ôn 300 câu, hệ thống sẽ tự động gom về đây để bạn ôn kỹ lại.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="switchTab('exam')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Thi Random ngay</button>
+          <button onclick="switchTab('review')" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm transition">Ôn 300 câu</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Topic stats
+  const counts = {};
+  wrongQuestions.forEach(q => counts[q.topic] = (counts[q.topic] || 0) + 1);
+  statsBox.classList.remove('hidden');
+
+  const allActive = state.wrongFilterTopic === '';
+  let chipsHtml = `
+    <button onclick="setWrongTopicFilter('')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${allActive ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">
+      Tất cả (${wrongQuestions.length})
+    </button>
+  `;
+  Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([topic, cnt]) => {
+      const active = state.wrongFilterTopic === topic;
+      chipsHtml += `
+        <button onclick="setWrongTopicFilter('${topic.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active ? 'bg-rose-600 text-white' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 hover:bg-rose-100'}">
+          ${topic} <span class="font-extrabold ml-1">(${cnt})</span>
+        </button>
+      `;
+    });
+  chipsBox.innerHTML = chipsHtml;
+
+  const filtered = state.wrongFilterTopic
+    ? wrongQuestions.filter(q => q.topic === state.wrongFilterTopic)
+    : wrongQuestions;
+
+  listBox.innerHTML = filtered.map(q => renderInteractiveQuestionCard(q, 'wrong')).join('');
+}
+
+function setWrongTopicFilter(topic) {
+  state.wrongFilterTopic = topic;
+  renderWrongTab();
+}
+
+function pickWrongAnswer(qid, opt) {
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  state.wrongSessionAnswers[qid] = opt;
+  const isCorrect = opt === q.answer;
+  updateStreak(isCorrect);
+
+  if (isCorrect && state.autoRemoveWrong) {
+    renderWrongTab();
+    showToast(`Chính xác! Đã tự động xóa Câu #${qid} khỏi kho câu sai.`, 'success');
+    setTimeout(() => {
+      removeWrongId(qid);
+      renderWrongTab();
+    }, 1100);
+  } else {
+    renderWrongTab();
+  }
+}
+
+function retryWrongQuestion(qid) {
+  delete state.wrongSessionAnswers[qid];
+  renderWrongTab();
+}
+
+function markMastered(qid) {
+  removeWrongId(qid);
+  renderWrongTab();
+  showToast(`Tuyệt vời! Đã xóa Câu #${qid} khỏi danh sách sai.`, 'success');
+}
+
+function shuffleWrongList() {
+  if (state.wrongIds.length === 0) return;
+  state.wrongIds = shuffleArr(state.wrongIds);
+  state.wrongSessionAnswers = {};
+  saveState();
+  renderWrongTab();
+  showToast('Đã xáo trộn và làm mới danh sách câu sai!', 'info');
+}
+
+function confirmClearWrong() {
+  if (state.wrongIds.length === 0) return;
+  openModal(
+    'Xóa toàn bộ danh sách câu sai?',
+    `Bạn có chắc muốn xóa tất cả ${state.wrongIds.length} câu đang lưu trong kho Ôn câu sai?`,
+    () => {
+      state.wrongIds = [];
+      state.wrongSessionAnswers = {};
+      state.wrongFilterTopic = '';
+      saveState();
+      renderWrongTab();
+      showToast('Đã xóa sạch danh sách câu sai.', 'info');
+    }
+  );
+}
+
+/* ============================================================================
+ * 8. TAB 4: TRA CỨU & GIẢI THÍCH CHI TIẾT
+ * ============================================================================ */
+function renderExplanations() {
+  const kw = document.getElementById('explain-search').value.trim().toLowerCase();
+  const topic = document.getElementById('explain-topic').value;
+
+  const list = QUESTIONS.filter(q => {
+    if (topic && q.topic !== topic) return false;
+    if (kw) {
+      return String(q.id) === kw ||
+        q.q.toLowerCase().includes(kw) ||
+        q.explanation.toLowerCase().includes(kw) ||
+        q.options[q.answer].toLowerCase().includes(kw);
+    }
+    return true;
+  });
+
+  const shown = list.slice(0, 50);
+  document.getElementById('explain-list').innerHTML = shown.map(q => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300">Câu #${q.id}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${q.level}</span>
+        <span class="text-xs text-slate-400">${q.topic}</span>
+      </div>
+      <h3 class="font-bold text-slate-900 dark:text-white mb-2.5">${q.q}</h3>
+      <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-sm text-emerald-900 dark:text-emerald-200 mb-3">
+        <strong>Đáp án đúng (${q.answer}):</strong> ${q.options[q.answer]}
+      </div>
+      <div class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border-l-4 border-indigo-500">
+        ${q.explanation}
+      </div>
+    </div>
+  `).join('') + (list.length > 50 ? `<p class="text-center text-xs text-slate-500 py-3">Đang hiển thị 50/${list.length} kết quả. Hãy nhập số câu hoặc chọn chủ đề để lọc chính xác hơn.</p>` : '');
+}
+
+/* ============================================================================
+ * 9. TAB 5: ÔN TẬP LÝ THUYẾT
+ * ============================================================================ */
+function renderTheory() {
+  const kw = document.getElementById('theory-search').value.trim().toLowerCase();
+  const topic = document.getElementById('theory-topic').value;
+
+  const list = THEORY.filter(t => {
+    if (topic && t.topic !== topic) return false;
+    if (kw) {
+      return t.concept.toLowerCase().includes(kw) ||
+        t.core.toLowerCase().includes(kw) ||
+        t.pitfall.toLowerCase().includes(kw);
+    }
+    return true;
+  });
+
+  document.getElementById('theory-list').innerHTML = list.map(t => `
+    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 truncate">${t.topic}</span>
+          <span class="shrink-0 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-500">Câu ${t.q_ids.join(', ')}</span>
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white capitalize mb-2.5">${t.concept}</h3>
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-3">
+          <strong class="text-slate-900 dark:text-white">Luận điểm cốt lõi:</strong> ${t.core}.
+        </p>
+      </div>
+      <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+        <strong>⚠️ Bẫy tư duy cần tránh:</strong> ${t.pitfall}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================================
+ * 10. INITIALIZATION
+ * ============================================================================ */
+window.onload = function () {
+  initTheme();
+  initFilters();
+  updatePoolStats();
+  updateGlobalUI();
+};
+</script>
+</body>
+</html>
